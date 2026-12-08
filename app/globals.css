@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+
+:root {
+  /* Dentology Luxury Charcoal & Gold Palette */
+  --color-ink: #111827;         /* Primary Obsidian Charcoal */
+  --color-ink-2: #1F2937;       /* Secondary Slate Charcoal */
+  --color-gold: #D4AF37;        /* Primary Dentology Gold CTA */
+  --color-gold-bright: #EAB308; /* Bright Gold Accent */
+  --color-gold-soft: #E8C473;   /* Soft Gold Wave & Step 02 */
+  --color-sand: #F1DFB8;        /* Pale Sand Step 03 */
+  --color-cream: #FBF6EE;       /* Warm Cream Paper Cards */
+  --color-white: #FFFFFF;       /* Clean Contrast Sections */
+  --color-whatsapp: #16A34A;    /* WhatsApp Action Green */
+
+  /* Surface & Text Defaults */
+  --background: var(--color-ink);
+  --foreground: var(--color-cream);
+}
+
+@theme inline {
+  /* Brand Color Tokens */
+  --color-ink: #111827;
+  --color-ink-2: #1F2937;
+  --color-gold: #D4AF37;
+  --color-gold-bright: #EAB308;
+  --color-gold-soft: #E8C473;
+  --color-sand: #F1DFB8;
+  --color-cream: #FBF6EE;
+  --color-white: #FFFFFF;
+  --color-whatsapp: #16A34A;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Typography Tokens */
+  --font-heading: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair-display), ui-serif, Georgia, Cambria, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+}
+
+/* Reusable Tactile Paper Grain Utility (SVG feTurbulence + multiply blend) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cfilter id='dentology-grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23dentology-grain)' opacity='0.065'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 240px 240px;
+  background-blend-mode: multiply;
+}
+
+/* Hard Offset Card Shadow Utilities */
+.shadow-hard-sm {
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+
+.shadow-hard {
+  box-shadow: 6px 6px 0 0 var(--color-ink);
+}
+
+.shadow-hard-lg {
+  box-shadow: 10px 10px 0 0 var(--color-ink);
+}
+
+.shadow-hard-gold-sm {
+  box-shadow: 4px 4px 0 0 var(--color-gold);
+}
+
+.shadow-hard-gold {
+  box-shadow: 6px 6px 0 0 var(--color-gold);
+}
+
+.shadow-hard-interactive {
+  box-shadow: 6px 6px 0 0 var(--color-ink);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shadow-hard-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 0 var(--color-ink);
+}
+
+.shadow-hard-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+
+/* Editorial Italic Accent & Tabular Pricing Helpers */
+.font-editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.numeric-tabular {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fixed Top Marquee Smooth Infinite Scroll */
+@keyframes dentology-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-dentology-marquee {
+  display: flex;
+  width: max-content;
+  animation: dentology-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-shell:hover .animate-dentology-marquee,
+.marquee-shell:focus-within .animate-dentology-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-dentology-marquee {
+    animation: none;
+  }
+}
+
+/* Touch Carousel Scrollbar Hide */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
