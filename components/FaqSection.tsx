@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { HelpCircle, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
 const FAQ_ITEMS = [
   {
@@ -46,14 +46,9 @@ export default function FaqSection() {
       <div className="mx-auto max-w-4xl px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center">
-          <p className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-cream px-4 py-1.5 text-[11px] font-bold tracking-[0.2em] text-ink uppercase">
-            <HelpCircle className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-            <span>PATIENT QUESTIONS</span>
-          </p>
-
           <h2
             id="faq-heading"
-            className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1]"
+            className="font-heading text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1]"
           >
             Frequently Asked{" "}
             <span className="font-editorial font-normal text-ink underline decoration-gold decoration-2 underline-offset-8">
@@ -63,7 +58,7 @@ export default function FaqSection() {
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-ink-2/75">
             Clear answers about our sterilization protocols, evening specialist
-            hours, fee transparency, and Board Bazar location.
+            hours, fee transparency, and location.
           </p>
         </div>
 
@@ -80,7 +75,7 @@ export default function FaqSection() {
                 className={`overflow-hidden rounded-2xl border-2 border-ink transition-colors duration-300 ${
                   isOpen
                     ? "bg-ink text-cream shadow-hard-gold-sm"
-                    : "paper-grain bg-cream text-ink shadow-hard-sm hover:bg-sand/40"
+                    : "bg-cream text-ink shadow-hard-sm hover:bg-sand/40"
                 }`}
               >
                 <h3>

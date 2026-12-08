@@ -14,19 +14,6 @@ const NAV_LINKS = [
   { label: "Book Appointment", href: "#book", index: "06" },
 ] as const;
 
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2Zm5.8 14.01c-.25.7-1.44 1.34-2 1.42-.51.08-1.15.11-1.86-.12-.43-.14-.99-.32-1.7-.63-2.99-1.29-4.94-4.3-5.09-4.5-.15-.2-1.22-1.62-1.22-3.09 0-1.47.77-2.2 1.04-2.5.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.92 2.21.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.34 2.4 1.49.3.15.47.12.65-.08.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.07.12.07.72-.18 1.42Z" />
-    </svg>
-  );
-}
-
 export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -37,7 +24,7 @@ export default function Navbar() {
     const handleScroll = () => {
       const currentY = window.scrollY;
 
-      if (menuOpen || currentY < 48) {
+      if (menuOpen || currentY <= 60) {
         setHidden(false);
         lastScrollY.current = currentY;
         return;
@@ -70,44 +57,55 @@ export default function Navbar() {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const isHidden = hidden && !menuOpen;
 
   return (
-    <header
-      className={`fixed top-11 left-0 right-0 z-40 transition-transform duration-300 ease-out ${
-        hidden && !menuOpen ? "-translate-y-[calc(100%+3.5rem)]" : "translate-y-0"
-      }`}
-    >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Left: Slightly tilted white pill logo */}
-        <a
-          href="#"
-          aria-label={`${CLINIC_CONFIG.name} — Back to top`}
-          className="group inline-flex -rotate-2 items-center rounded-full border-2 border-ink bg-white px-3.5 py-1.5 shadow-hard-sm transition-transform duration-300 hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-4"
+    <header className="pointer-events-none fixed top-11 left-0 right-0 z-40 overflow-x-clip">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1 sm:px-6 lg:px-8">
+        {/* Left: Split-Exit Logo Wrapper */}
+        <div
+          className={`transition-all duration-500 ease-out ${
+            isHidden
+              ? "pointer-events-none -translate-x-[150%] opacity-0"
+              : "pointer-events-auto translate-x-0 opacity-100"
+          }`}
         >
-          {!logoError ? (
-            <Image
-              src="/images/dentology-logo.png"
-              alt={CLINIC_CONFIG.name}
-              width={132}
-              height={56}
-              priority
-              onError={() => setLogoError(true)}
-              className="h-8 w-auto object-contain sm:h-9"
-            />
-          ) : (
-            <span className="flex flex-col leading-none">
-              <span className="font-heading text-base font-extrabold tracking-tight text-ink sm:text-lg">
-                dentology<span className="text-gold">.</span>
+          <a
+            href="#"
+            aria-label={`${CLINIC_CONFIG.name} — Back to top`}
+            className="group inline-flex -rotate-2 items-center rounded-full border-2 border-ink bg-white px-3.5 py-1.5 shadow-hard-sm transition-transform duration-300 hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-4"
+          >
+            {!logoError ? (
+              <Image
+                src="/images/dentology-logo.png"
+                alt={CLINIC_CONFIG.name}
+                width={132}
+                height={56}
+                priority
+                onError={() => setLogoError(true)}
+                className="h-8 w-auto object-contain sm:h-9"
+              />
+            ) : (
+              <span className="flex flex-col leading-none">
+                <span className="font-heading text-base font-extrabold tracking-tight text-ink sm:text-lg">
+                  dentology<span className="text-gold">.</span>
+                </span>
+                <span className="text-[9px] font-medium tracking-wider text-ink-2/75 uppercase">
+                  Dental Clinic
+                </span>
               </span>
-              <span className="text-[9px] font-medium tracking-wider text-ink-2/75 uppercase">
-                Dental Clinic
-              </span>
-            </span>
-          )}
-        </a>
+            )}
+          </a>
+        </div>
 
-        {/* Right: Primary Gold CTA + WhatsApp Icon + Menu Toggle */}
-        <div className="flex items-center gap-2 sm:gap-2.5">
+        {/* Right: Split-Exit Buttons Wrapper (BOOK NOW + MENU) */}
+        <div
+          className={`flex items-center gap-2 transition-all duration-500 ease-out sm:gap-2.5 ${
+            isHidden
+              ? "pointer-events-none translate-x-[150%] opacity-0"
+              : "pointer-events-auto translate-x-0 opacity-100"
+          }`}
+        >
           <a
             href="#book"
             onClick={closeMenu}
@@ -115,17 +113,6 @@ export default function Navbar() {
           >
             <span>BOOK NOW</span>
             <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
-          </a>
-
-          <a
-            href={CLINIC_CONFIG.whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Chat on WhatsApp (${CLINIC_CONFIG.phone})`}
-            title={`WhatsApp: ${CLINIC_CONFIG.phone}`}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-whatsapp text-white shadow-hard-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:h-11 sm:w-11"
-          >
-            <WhatsAppIcon className="h-5 w-5" />
           </a>
 
           <button

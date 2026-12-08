@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -52,6 +53,7 @@ export default function ServicesTrack() {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const progressRef = useRef<HTMLDivElement | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -147,68 +149,25 @@ export default function ServicesTrack() {
       ref={sectionRef}
       id="services"
       aria-labelledby="services-heading"
-      className="paper-grain relative overflow-hidden border-t border-gold/20 bg-gradient-to-b from-ink via-ink-2 to-ink py-20 md:flex md:min-h-screen md:flex-col md:justify-center md:py-16"
+      className="paper-grain relative overflow-hidden bg-ink py-20 md:flex md:min-h-screen md:flex-col md:justify-center md:py-14"
     >
-      {/* Ambient top gold hairline glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/60 to-transparent"
-      />
-
       {/* Section Header */}
-      <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">
-              <span
-                aria-hidden="true"
-                className="h-px w-6 bg-gold"
-              />
-              <span>CLINICAL SERVICES • 12 CORE TREATMENTS</span>
-            </p>
-            <h2
-              id="services-heading"
-              className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-[2.65rem] lg:leading-[1.1]"
-            >
-              Transparent Treatments &amp;{" "}
-              <span className="font-editorial font-normal text-gold-soft">
-                Starting Estimates
-              </span>
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-cream/75 sm:text-base">
-              Clear starting estimates in PKR with zero hidden charges. Final
-              personalized treatment plans are confirmed following your in-clinic
-              specialist examination.
-            </p>
-          </div>
-
-          <div className="flex flex-col items-start gap-2.5 md:items-end">
-            <div className="flex flex-wrap gap-1.5">
-              {CLINIC_CONFIG.categories.map((category) => (
-                <span
-                  key={category}
-                  className="rounded-full border border-gold/30 bg-ink/70 px-3 py-1 text-[11px] font-medium tracking-wider text-sand uppercase"
-                >
-                  {category}
-                </span>
-              ))}
-            </div>
-            <p className="text-xs font-medium tracking-wider text-gold-soft/85 uppercase">
-              <span className="hidden md:inline">
-                Scroll vertically to glide through all 12 treatments →
-              </span>
-              <span className="md:hidden">
-                Swipe horizontally to explore all 12 treatments →
-              </span>
-            </p>
-          </div>
-        </div>
+      <div className="relative z-10 mx-auto mb-10 w-full max-w-3xl px-5 text-center sm:px-6 md:mb-12 lg:px-8">
+        <h2
+          id="services-heading"
+          className="font-heading text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
+        >
+          Transparent Treatments &amp;{" "}
+          <span className="font-editorial font-normal text-gold-soft">
+            Starting Estimates
+          </span>
+        </h2>
       </div>
 
       {/* Horizontal Cards Viewport (Pinned GSAP on md+, Native Snap Swipe on < md) */}
       <div
         ref={viewportRef}
-        className="mt-10 w-full overflow-x-auto snap-x snap-mandatory no-scrollbar md:mt-12 md:overflow-hidden"
+        className="relative z-10 w-full overflow-x-auto snap-x snap-mandatory no-scrollbar md:overflow-hidden"
       >
         <div
           ref={trackRef}
@@ -219,50 +178,68 @@ export default function ServicesTrack() {
             const isEven = index % 2 === 0;
             const tiltClass = isEven ? "-rotate-1" : "rotate-1";
             const numberLabel = String(index + 1).padStart(2, "0");
+            const imageFailed = Boolean(failedImages[treatment.slug]);
 
             return (
               <article
                 key={treatment.slug}
-                className={`paper-grain group relative flex w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-2xl border-2 border-ink bg-cream p-6 text-ink shadow-hard-gold-sm transition-all duration-300 ease-out hover:z-10 hover:rotate-0 hover:-translate-y-1.5 md:w-[340px] lg:w-[360px] ${tiltClass}`}
+                className={`group relative flex w-[82vw] max-w-[330px] shrink-0 snap-center flex-col justify-between rounded-2xl border-2 border-ink bg-cream p-5 text-ink shadow-hard-gold-sm transition-all duration-300 ease-out hover:z-10 hover:rotate-0 hover:-translate-y-1.5 sm:p-6 md:w-[340px] lg:w-[360px] ${tiltClass}`}
               >
                 <div>
-                  {/* Card Top Row: Category Pill + Icon Badge */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-bold tracking-[0.14em] uppercase ${CATEGORY_BADGE_STYLES[treatment.category]}`}
-                      >
-                        {treatment.category}
-                      </span>
-                      <span className="numeric-tabular text-xs font-semibold text-ink/45">
-                        {numberLabel}
-                      </span>
-                    </div>
-
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-ink text-gold transition-transform duration-300 group-hover:scale-105 group-hover:bg-gold group-hover:text-ink">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                  {/* Card Top Row: Category Pill + Treatment Index */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={`inline-flex items-center rounded-full border px-3 py-1 text-[11px] font-bold tracking-[0.14em] uppercase ${CATEGORY_BADGE_STYLES[treatment.category]}`}
+                    >
+                      {treatment.category}
+                    </span>
+                    <span className="numeric-tabular text-xs font-bold tracking-widest text-ink/45">
+                      {numberLabel}
                     </span>
                   </div>
 
+                  {/* 3D Treatment Illustration Centered Over Warm Gold Circle */}
+                  <div className="mx-auto mt-4 mb-4 flex h-32 w-32 items-center justify-center rounded-full bg-gold/15 md:h-36 md:w-36">
+                    {!imageFailed ? (
+                      <Image
+                        src={treatment.imagePath}
+                        alt={`${treatment.name} 3D clinical illustration`}
+                        width={130}
+                        height={130}
+                        onError={() =>
+                          setFailedImages((prev) => ({
+                            ...prev,
+                            [treatment.slug]: true,
+                          }))
+                        }
+                        className="h-[116px] w-[116px] object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110 md:h-[130px] md:w-[130px]"
+                      />
+                    ) : (
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-ink bg-ink text-gold transition-transform duration-300 group-hover:scale-110">
+                        <Icon className="h-7 w-7" aria-hidden="true" />
+                      </span>
+                    )}
+                  </div>
+
                   {/* Treatment Title & Starting PKR Price */}
-                  <h3 className="mt-5 font-heading text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
+                  <h3 className="font-heading text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
                     {treatment.name}
                   </h3>
 
-                  <div className="mt-2.5 flex items-baseline gap-2 border-b border-ink/15 pb-4">
+                  <div className="mt-2 flex items-baseline gap-2 border-b border-ink/15 pb-3.5">
                     <span className="numeric-tabular text-lg font-extrabold tracking-tight text-ink sm:text-xl">
                       {treatment.startingPrice}
                     </span>
                   </div>
 
                   {/* Concise Description */}
-                  <p className="mt-4 text-sm leading-relaxed text-ink-2/85">
+                  <p className="mt-3.5 text-sm leading-relaxed text-ink-2/85">
                     {treatment.shortDesc}
                   </p>
                 </div>
 
                 {/* Card Footer CTA */}
-                <div className="mt-6 pt-2">
+                <div className="mt-5 pt-2">
                   <a
                     href={`/?treatment=${encodeURIComponent(treatment.name)}#book`}
                     onClick={(event) => handleSelectTreatment(event, treatment)}
@@ -282,7 +259,7 @@ export default function ServicesTrack() {
       </div>
 
       {/* Desktop Scroll Progress Track */}
-      <div className="mx-auto mt-4 hidden w-full max-w-7xl px-5 sm:px-6 md:block lg:px-8">
+      <div className="relative z-10 mx-auto mt-3 hidden w-full max-w-7xl px-5 sm:px-6 md:block lg:px-8">
         <div className="flex items-center justify-between gap-6">
           <div className="h-1 flex-1 overflow-hidden rounded-full bg-cream/15">
             <div

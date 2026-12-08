@@ -15,20 +15,20 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 export default function WhatsAppFab() {
   return (
-    <div className="fixed right-4 bottom-5 z-40 sm:right-6 sm:bottom-6">
+    <div className="fixed right-5 bottom-5 z-40 sm:right-6 sm:bottom-6">
       <a
         href={CLINIC_CONFIG.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat with ${CLINIC_CONFIG.name} on WhatsApp (${CLINIC_CONFIG.phone})`}
-        className="group relative inline-flex items-center gap-2.5 rounded-full border-2 border-ink bg-whatsapp px-4 py-3 font-heading text-xs font-bold tracking-wide text-white shadow-hard-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-5 sm:py-3.5 sm:text-sm"
+        title={`WhatsApp: ${CLINIC_CONFIG.phone}`}
+        className="group relative flex h-14 w-14 items-center justify-center rounded-full border-2 border-white/85 bg-[#128C7E] text-white shadow-hard-sm transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
         <span
           aria-hidden="true"
-          className="absolute -inset-0.5 -z-10 animate-ping rounded-full bg-whatsapp/35 [animation-duration:2.8s] motion-reduce:hidden"
+          className="absolute -inset-0.5 -z-10 animate-ping rounded-full bg-[#128C7E]/35 [animation-duration:2.8s] motion-reduce:hidden"
         />
-        <WhatsAppIcon className="h-5 w-5 shrink-0" />
-        <span className="hidden sm:inline">WhatsApp</span>
+        <WhatsAppIcon className="h-7 w-7" />
       </a>
     </div>
   );

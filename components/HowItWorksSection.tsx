@@ -72,51 +72,37 @@ export default function HowItWorksSection() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="paper-grain relative scroll-mt-24 overflow-hidden border-y border-gold/20 bg-ink py-20 text-cream sm:py-24 lg:py-28"
+      className="paper-grain relative scroll-mt-24 overflow-hidden bg-ink py-20 text-cream sm:py-24 lg:py-28"
     >
       {/* Subtle golden glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/60 to-transparent"
-      />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute right-0 bottom-0 h-80 w-80 rounded-full bg-gold/10 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">
-            <span aria-hidden="true" className="h-px w-6 bg-gold" />
-            <span>EFFORTLESS EVENING BOOKING</span>
-          </p>
-
+        <div className="mx-auto mb-10 text-center md:mb-12">
           <h2
             id="how-it-works-heading"
-            className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
+            className="font-heading text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
           >
             How It{" "}
             <span className="font-editorial font-normal text-gold-soft">
               Works
             </span>
           </h2>
-
-          <p className="mt-3 text-sm leading-relaxed text-cream/75 sm:text-base">
-            Reserve your evening dental appointment in under 60 seconds—no phone
-            tag, no waiting room uncertainty.
-          </p>
         </div>
 
         {/* 3 Staggered Progressive-Color Cards */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3 md:items-start md:pb-14 lg:gap-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:items-start md:pb-14 lg:gap-8">
           {STEPS.map((step) => {
             const Icon = step.icon;
             return (
               <div key={step.number} className={step.staggerClass}>
                 <article
                   data-step-card
-                  className={`paper-grain relative flex h-full min-h-[260px] flex-col justify-between rounded-3xl border-2 border-ink p-7 text-ink shadow-hard ring-1 ring-cream/25 ${step.bgClass}`}
+                  className={`relative flex h-full min-h-[260px] flex-col justify-between rounded-3xl border-2 border-ink p-7 text-ink shadow-hard ring-1 ring-cream/25 ${step.bgClass}`}
                 >
                   <div className="flex items-start justify-between gap-4">
                     <span className="numeric-tabular inline-flex items-center rounded-full border-2 border-ink bg-ink px-3.5 py-1 text-xs font-bold tracking-[0.18em] text-gold uppercase">

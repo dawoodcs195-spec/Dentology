@@ -77,7 +77,7 @@ export default function ReviewPage() {
         </div>
 
         {/* Main Cream Card */}
-        <section className="paper-grain mt-7 rounded-3xl border-2 border-ink border-t-[6px] border-t-gold bg-cream p-6 text-center text-ink shadow-hard-lg sm:p-8">
+        <section className="mt-7 rounded-3xl border-2 border-ink border-t-[6px] border-t-gold bg-cream p-6 text-center text-ink shadow-hard-lg sm:p-8">
           {/* 5 Gold Stars */}
           <div
             aria-label="5 out of 5 stars"

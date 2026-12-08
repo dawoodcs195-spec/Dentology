@@ -20,8 +20,10 @@
 # production
 /build
 
-# misc
+# misc / OS temporary files
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.pem
 
 # debug

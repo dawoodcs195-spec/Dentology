@@ -1,3 +1,26 @@
+import type { StaticImageData } from "next/image";
+import case1AfterImage from "@/public/images/case-1-after.webp";
+import case1BeforeImage from "@/public/images/case-1-before.webp";
+import case2AfterImage from "@/public/images/case-2-after.webp";
+import case2BeforeImage from "@/public/images/case-2-before.webp";
+import case3AfterImage from "@/public/images/case-3-after.webp";
+import case3BeforeImage from "@/public/images/case-3-before.webp";
+import case4AfterImage from "@/public/images/case-4-after.webp";
+import case4BeforeImage from "@/public/images/case-4-before.webp";
+import case5AfterImage from "@/public/images/case-5-after.webp";
+import case5BeforeImage from "@/public/images/case-5-before.webp";
+import case6AfterImage from "@/public/images/case-6-after.webp";
+import case6BeforeImage from "@/public/images/case-6-before.webp";
+import case7AfterImage from "@/public/images/case-7-after.webp";
+import case7BeforeImage from "@/public/images/case-7-before.webp";
+import case8SingleImage from "@/public/images/case-8.webp";
+import clinicSecondaryImage from "@/public/images/clinic 2.webp";
+import clinicHeroImage from "@/public/images/clinic-hero.jpeg";
+import dentologyLogoImage from "@/public/images/dentology-logo.png";
+import drAliImage from "@/public/images/dr-ali.webp";
+import drSajidImage from "@/public/images/dr-sajid.webp";
+import drUsamaImage from "@/public/images/dr-usama.webp";
+
 export const TREATMENT_CATEGORIES = [
   "Implants",
   "Surgery",
@@ -26,7 +49,7 @@ export interface Specialist {
   fullName: string;
   credentials: string;
   focus: string;
-  image: string;
+  image: StaticImageData | string;
 }
 
 export interface BeforeAfterCase {
@@ -34,8 +57,9 @@ export interface BeforeAfterCase {
   title: string;
   category: TreatmentCategory;
   caption: string;
-  beforeImage: string;
-  afterImage: string;
+  beforeImage?: StaticImageData | string;
+  afterImage?: StaticImageData | string;
+  singleImage?: StaticImageData | string;
 }
 
 export interface Treatment {
@@ -44,6 +68,7 @@ export interface Treatment {
   category: TreatmentCategory;
   startingPrice: string;
   shortDesc: string;
+  imagePath: string;
 }
 
 export interface ClinicConfig {
@@ -52,9 +77,9 @@ export interface ClinicConfig {
   tagline: string;
   description: string;
   images: {
-    logo: string;
-    hero: string;
-    clinicSecondary: string;
+    logo: StaticImageData | string;
+    hero: StaticImageData | string;
+    clinicSecondary: StaticImageData | string;
   };
   maps: {
     shareUrl: string;
@@ -86,6 +111,7 @@ export interface ClinicConfig {
   whatsappUrl: string;
   instagram: string;
   instagramUrl: string;
+  facebookUrl: string;
   timeSlots: readonly TimeSlot[];
   categories: readonly TreatmentCategory[];
   specialists: readonly Specialist[];
@@ -100,9 +126,9 @@ export const CLINIC_CONFIG: ClinicConfig = {
   description:
     "Academic-led luxury dental clinic in Board Bazar, Peshawar specializing in dental implants, oral surgery, cosmetic smile design, and restorative dentistry.",
   images: {
-    logo: "/images/dentology-logo.png",
-    hero: "/images/clinic-hero.webp",
-    clinicSecondary: "/images/clinic 2.webp",
+    logo: dentologyLogoImage,
+    hero: clinicHeroImage,
+    clinicSecondary: clinicSecondaryImage,
   },
   maps: {
     shareUrl: "https://maps.app.goo.gl/2aR6rAjr9g4ng8TE8",
@@ -144,6 +170,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
   whatsappUrl: "https://wa.me/923712362553",
   instagram: "@dentologydc",
   instagramUrl: "https://instagram.com/dentologydc",
+  facebookUrl: "https://facebook.com/dentologydc",
   timeSlots: TIME_SLOTS,
   categories: TREATMENT_CATEGORIES,
   specialists: [
@@ -155,7 +182,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       credentials:
         "BDS, CHPE, MPhil Science of Dental Materials, PhD, C-Endo, C-Implantology",
       focus: "Dental Implants, Complex Root Canals & Restorative Dentistry",
-      image: "/images/dr-sajid.webp",
+      image: drSajidImage,
     },
     {
       id: "dr-ali-hamad",
@@ -164,7 +191,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       fullName: "Assistant Professor Dr. Ali Hamad",
       credentials: "BDS, CHPE, MPhil Science of Dental Materials",
       focus: "Restorative Dentistry, Crowns & Dental Biomaterials",
-      image: "/images/dr-ali.webp",
+      image: drAliImage,
     },
     {
       id: "dr-usama-aurangzeb",
@@ -173,7 +200,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       fullName: "Assistant Professor Dr. Usama Aurangzeb",
       credentials: "BDS, CHPE, MHPE",
       focus: "General & Cosmetic Dentistry, Oral Surgery & Patient Care",
-      image: "/images/dr-usama.webp",
+      image: drUsamaImage,
     },
   ],
   beforeAfterCases: [
@@ -182,27 +209,71 @@ export const CLINIC_CONFIG: ClinicConfig = {
       title: "Implant-Supported Restoration",
       category: "Implants",
       caption:
-        "Multi-unit titanium implant abutments restored with natural, shade-matched fixed prosthetics for full chewing comfort.",
-      beforeImage: "/images/case-1-before.webp",
-      afterImage: "/images/case-1-after.webp",
+        "Multi-unit titanium implant abutments restored with natural, shade-matched fixed prosthetics.",
+      beforeImage: case1BeforeImage,
+      afterImage: case1AfterImage,
     },
     {
       id: "case-2",
       title: "Anterior Zirconium Crowns",
       category: "Restorative",
       caption:
-        "Metal-free anterior zirconium crowns sculpted for lifelike translucency, natural shade harmony, and lasting strength.",
-      beforeImage: "/images/case-2-before.webp",
-      afterImage: "/images/case-2-after.webp",
+        "Metal-free anterior crowns sculpted for lifelike translucency, contour, and natural symmetry.",
+      beforeImage: case2BeforeImage,
+      afterImage: case2AfterImage,
     },
     {
       id: "case-3",
       title: "Full-Arch Crown Rehabilitation",
       category: "Cosmetics",
       caption:
-        "Comprehensive upper and lower arch rehabilitation guided by diagnostic cast modeling and precision ceramic crowns.",
-      beforeImage: "/images/case-3-before.webp",
-      afterImage: "/images/case-3-after.webp",
+        "Upper and lower arch reconstruction guided by diagnostic cast modeling and precision crowns.",
+      beforeImage: case3BeforeImage,
+      afterImage: case3AfterImage,
+    },
+    {
+      id: "case-4",
+      title: "Fixed Ceramic Bridge",
+      category: "Restorative",
+      caption:
+        "Missing upper premolar seamlessly replaced with a shade-matched multi-unit ceramic bridge.",
+      beforeImage: case4BeforeImage,
+      afterImage: case4AfterImage,
+    },
+    {
+      id: "case-5",
+      title: "Implant & Smile Makeover",
+      category: "Implants",
+      caption:
+        "Lower multi-unit dental implants paired with a bright, natural full-arch ceramic smile makeover.",
+      beforeImage: case5BeforeImage,
+      afterImage: case5AfterImage,
+    },
+    {
+      id: "case-6",
+      title: "Upper Anterior Crown Makeover",
+      category: "Restorative",
+      caption:
+        "Worn upper front teeth restored with custom high-strength crowns for balanced bite and aesthetics.",
+      beforeImage: case6BeforeImage,
+      afterImage: case6AfterImage,
+    },
+    {
+      id: "case-7",
+      title: "Peg Lateral Composite Bonding",
+      category: "Cosmetics",
+      caption:
+        "Bilateral undersized lateral incisors reshaped seamlessly with tooth-colored aesthetic bonding.",
+      beforeImage: case7BeforeImage,
+      afterImage: case7AfterImage,
+    },
+    {
+      id: "case-8",
+      title: "Custom Gold Tooth Inlay",
+      category: "Cosmetics",
+      caption:
+        "Precision-fitted mirror-polished gold inlay crafted for distinctive artistry and lasting durability.",
+      singleImage: case8SingleImage,
     },
   ],
   treatments: [
@@ -213,6 +284,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 3,000",
       shortDesc:
         "Fluoride-releasing glass ionomer restoration designed to protect tooth structure and prevent recurrent decay.",
+      imagePath: "/images/treatments/gic-filling.webp",
     },
     {
       slug: "composite-filling",
@@ -221,6 +293,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 4,000",
       shortDesc:
         "Tooth-colored aesthetic resin restoration seamlessly shade-matched for natural strength and appearance.",
+      imagePath: "/images/treatments/composite-filling.webp",
     },
     {
       slug: "simple-extraction",
@@ -229,6 +302,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 5,000",
       shortDesc:
         "Gentle, painless removal of non-restorable teeth under modern local anesthesia with sterile protocols.",
+      imagePath: "/images/treatments/simple-extraction.webp",
     },
     {
       slug: "pfm-crown",
@@ -237,6 +311,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 8,000",
       shortDesc:
         "Porcelain-fused-to-metal dental crown offering dependable durability and natural tooth contour.",
+      imagePath: "/images/treatments/pfm-crown.webp",
     },
     {
       slug: "scaling-and-polishing",
@@ -245,6 +320,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 10,000",
       shortDesc:
         "Ultrasonic plaque and tartar removal followed by stain polishing for healthier gums and a brighter smile.",
+      imagePath: "/images/treatments/scaling-polishing.webp",
     },
     {
       slug: "impacted-extraction",
@@ -253,6 +329,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 12,000",
       shortDesc:
         "Precision minor oral surgery for impacted wisdom teeth and complex roots with careful post-op recovery.",
+      imagePath: "/images/treatments/impacted-extraction.webp",
     },
     {
       slug: "root-canal-treatment",
@@ -261,6 +338,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 15,000",
       shortDesc:
         "Specialist endodontic therapy to eliminate infection, relieve pain, and preserve your natural tooth.",
+      imagePath: "/images/treatments/root-canal.webp",
     },
     {
       slug: "zirconium-crown",
@@ -269,6 +347,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 22,000",
       shortDesc:
         "Metal-free, high-strength translucent zirconia crown engineered for lifelike aesthetics and longevity.",
+      imagePath: "/images/treatments/zirconium-crown.webp",
     },
     {
       slug: "teeth-bleaching",
@@ -277,6 +356,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 25,000",
       shortDesc:
         "Clinically supervised in-office whitening treatment to safely lift deep stains by multiple shades.",
+      imagePath: "/images/treatments/teeth-bleaching.webp",
     },
     {
       slug: "dentures",
@@ -285,6 +365,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 80,000",
       shortDesc:
         "Custom-fitted complete or partial prosthetics crafted for comfortable chewing, speech, and facial support.",
+      imagePath: "/images/treatments/dentures.webp",
     },
     {
       slug: "dental-implants",
@@ -293,6 +374,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "From PKR 80,000",
       shortDesc:
         "Biocompatible titanium root replacement by certified implantologists for permanent, lifelike teeth.",
+      imagePath: "/images/treatments/dental-implants.webp",
     },
     {
       slug: "veneers",
@@ -301,6 +383,7 @@ export const CLINIC_CONFIG: ClinicConfig = {
       startingPrice: "Custom Assessment",
       shortDesc:
         "Ultra-thin bespoke porcelain shells tailored to transform smile symmetry, shade, and harmony.",
+      imagePath: "/images/treatments/veneers.webp",
     },
   ],
 } as const;

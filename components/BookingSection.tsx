@@ -20,7 +20,6 @@ import {
   MapPin,
   Phone,
   RotateCcw,
-  ShieldCheck,
   Stethoscope,
   User,
 } from "lucide-react";
@@ -312,7 +311,7 @@ export default function BookingSection() {
     <section
       id="book"
       aria-labelledby="booking-heading"
-      className="paper-grain relative scroll-mt-24 overflow-hidden border-t border-gold/25 bg-ink-2 py-20 text-cream sm:py-24 lg:py-28"
+      className="paper-grain relative scroll-mt-24 overflow-hidden bg-ink py-20 text-cream sm:py-24 lg:py-28"
     >
       {/* Subtle golden glow */}
       <div
@@ -320,23 +319,19 @@ export default function BookingSection() {
         className="pointer-events-none absolute -top-20 left-1/4 h-72 w-72 rounded-full bg-gold/10 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">
-            <span aria-hidden="true" className="h-px w-6 bg-gold" />
-            <span>RESERVE YOUR EVENING CONSULTATION</span>
-          </p>
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        {/* Centered Section Header */}
+        <div className="mx-auto mb-10 max-w-3xl text-center md:mb-12">
           <h2
             id="booking-heading"
-            className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-[2.75rem] lg:leading-[1.1]"
+            className="font-heading text-3xl font-extrabold tracking-tight text-cream sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]"
           >
             Book Your Visit in{" "}
             <span className="font-editorial font-normal text-gold-soft">
-              Board Bazar
+              Dentology
             </span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-cream/80 sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-cream/80 sm:text-base">
             Select your treatment, preferred Assistant Professor, and evening
             slot to generate an instant{" "}
             <span className="numeric-tabular font-semibold text-gold-soft">
@@ -347,148 +342,113 @@ export default function BookingSection() {
         </div>
 
         {/* 2-Column Desktop Split */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[0.92fr_1.15fr] lg:items-start lg:gap-10">
-          {/* Left Column: Clinic Interior Preview + Clinic Info + Board Bazar Google Map */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.92fr_1.15fr] lg:items-start lg:gap-10">
+          {/* Left Column: Clean Clinic Photo + Location & Hours + Board Bazar Google Map */}
           <div className="space-y-6">
-            {/* Sleek Rounded Clinic Interior Preview Card (clinic 2.webp) */}
-            <div className="group relative overflow-hidden rounded-3xl border-2 border-ink bg-ink shadow-hard-gold-sm">
+            {/* Unobstructed Clinic Interior Photo Card (clinic 2.webp) */}
+            <div className="group relative overflow-hidden rounded-2xl border-2 border-ink/80 bg-ink shadow-hard-sm">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
                   src={CLINIC_CONFIG.images.clinicSecondary}
-                  alt={`${CLINIC_CONFIG.name} sterile dental treatment bay at Arbab Plaza, Board Bazar`}
+                  alt={`${CLINIC_CONFIG.name} sterile dental treatment suite at Arbab Plaza, Board Bazar`}
                   fill
                   sizes="(max-width: 1024px) 100vw, 45vw"
                   className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent"
-                />
-                <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="text-[10px] font-bold tracking-[0.2em] text-gold uppercase">
-                      Inside Dentology • Suite 02
-                    </p>
-                    <p className="mt-0.5 font-heading text-sm font-bold text-cream sm:text-base">
-                      Sterile Chairside Care in Board Bazar
-                    </p>
-                  </div>
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/50 bg-ink/85 px-3 py-1 text-[10px] font-bold tracking-wider text-gold-soft uppercase backdrop-blur-sm">
-                    <ShieldCheck className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                    Class-B
-                  </span>
-                </div>
               </div>
             </div>
 
-            <div className="paper-grain rounded-3xl border-2 border-ink bg-cream p-6 text-ink shadow-hard-gold-sm sm:p-7">
-            <div className="flex items-center justify-between gap-3 border-b border-ink/15 pb-4">
-              <div>
-                <p className="text-[11px] font-bold tracking-[0.2em] text-ink-2/65 uppercase">
-                  Clinic Location &amp; Hours
-                </p>
-                <h3 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-ink">
+            <div className="rounded-2xl border-2 border-ink/80 bg-cream p-6 text-ink shadow-hard-sm sm:p-7">
+              <div className="flex items-center justify-between gap-3 border-b border-ink/10 pb-4">
+                <h3 className="font-heading text-2xl font-extrabold tracking-tight text-ink">
                   Arbab Plaza, Board Bazar
                 </h3>
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-gold text-ink shadow-hard-sm">
+                  <MapPin className="h-5 w-5" aria-hidden="true" />
+                </span>
               </div>
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-gold text-ink shadow-hard-sm">
-                <MapPin className="h-5 w-5" aria-hidden="true" />
-              </span>
-            </div>
 
-            <div className="mt-5 space-y-4 text-sm text-ink-2">
-              <div className="flex items-start gap-3">
+              {/* Clean Address */}
+              <div className="mt-4 flex items-start gap-3 text-sm text-ink-2">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-gold">
                   <MapPin className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <div>
-                  <p className="text-xs font-bold tracking-wider text-ink uppercase">
-                    Address
-                  </p>
-                  <p className="mt-0.5 leading-relaxed font-medium text-ink-2">
-                    {CLINIC_CONFIG.address}
-                  </p>
-                </div>
+                <p className="leading-relaxed font-medium text-ink-2">
+                  {CLINIC_CONFIG.address}
+                </p>
               </div>
 
-              <div className="flex items-start gap-3">
+              {/* Subtle Hairline Divider + Clinic Hours */}
+              <div className="mt-4 flex items-start gap-3 border-t border-ink/10 pt-4 text-sm text-ink-2">
                 <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-gold">
                   <Clock className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="text-xs font-bold tracking-wider text-ink uppercase">
-                    Evening Clinic Hours
-                  </p>
-                  <p className="mt-0.5 font-medium text-ink-2">
+                  <p className="font-semibold text-ink">
                     Mon–Sat: 5:00 PM – 8:30 PM
                   </p>
-                  <p className="text-xs font-semibold text-ink-2/65">
+                  <p className="mt-0.5 text-xs font-medium text-ink-2/70">
                     Sunday Closed
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-whatsapp text-white">
+              {/* Direct WhatsApp & Phone */}
+              <div className="mt-4 flex items-center gap-3 border-t border-ink/10 pt-4 text-sm text-ink-2">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-whatsapp text-white">
                   <WhatsAppIcon className="h-4 w-4" />
                 </span>
-                <div>
-                  <p className="text-xs font-bold tracking-wider text-ink uppercase">
-                    Direct WhatsApp &amp; Reception
-                  </p>
-                  <div className="mt-1 flex flex-wrap items-center gap-3">
-                    <a
-                      href={CLINIC_CONFIG.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="numeric-tabular inline-flex items-center gap-1.5 rounded-full border border-ink bg-whatsapp px-3.5 py-1 text-xs font-bold text-white transition-transform hover:scale-105"
-                    >
-                      <WhatsAppIcon className="h-3.5 w-3.5" />
-                      <span>{CLINIC_CONFIG.phone}</span>
-                    </a>
-                    <a
-                      href={`tel:${CLINIC_CONFIG.phoneInternational}`}
-                      className="numeric-tabular inline-flex items-center gap-1 text-xs font-bold text-ink underline decoration-gold underline-offset-4 hover:text-ink-2"
-                    >
-                      <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                      <span>Call Clinic</span>
-                    </a>
-                  </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={CLINIC_CONFIG.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="numeric-tabular inline-flex items-center gap-1.5 rounded-full border border-ink bg-whatsapp px-3.5 py-1 text-xs font-bold text-white transition-transform hover:scale-105"
+                  >
+                    <WhatsAppIcon className="h-3.5 w-3.5" />
+                    <span>{CLINIC_CONFIG.phone}</span>
+                  </a>
+                  <a
+                    href={`tel:${CLINIC_CONFIG.phoneInternational}`}
+                    className="numeric-tabular inline-flex items-center gap-1 text-xs font-bold text-ink underline decoration-gold underline-offset-4 hover:text-ink-2"
+                  >
+                    <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+                    <span>Call Clinic</span>
+                  </a>
                 </div>
               </div>
-            </div>
 
-            {/* Embedded Google Map pinned directly to Dentology (Arbab Plaza, University Rd, Canal Town / Board) */}
-            <div className="mt-6 overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-hard-sm">
-              <iframe
-                title="Dentology Dental Clinic Location — Flat no-6B, Arbab Plaza, University Rd, Canal Town / Board, Peshawar"
-                src={CLINIC_CONFIG.maps.embedUrl}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-64 w-full border-0 sm:h-72"
-                allowFullScreen
-              />
-            </div>
+              {/* Embedded Google Map pinned directly to Dentology (Arbab Plaza, University Rd, Canal Town / Board) */}
+              <div className="mt-6 overflow-hidden rounded-2xl border-2 border-ink/80 bg-white shadow-hard-sm">
+                <iframe
+                  title="Dentology Dental Clinic Location — Flat no-6B, Arbab Plaza, University Rd, Canal Town / Board, Peshawar"
+                  src={CLINIC_CONFIG.maps.embedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-64 w-full border-0 sm:h-72"
+                  allowFullScreen
+                />
+              </div>
 
-            <div className="mt-3.5 flex items-center justify-between text-xs">
-              <span className="font-medium text-ink-2/75">
-                Right near Taroon Wedding Hall ({CLINIC_CONFIG.maps.plusCode})
-              </span>
-              <a
-                href={CLINIC_CONFIG.maps.placeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-bold text-ink underline decoration-gold underline-offset-4 hover:text-ink-2"
-              >
-                <span>Open in Google Maps</span>
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </a>
-            </div>
+              <div className="mt-3.5 flex items-center justify-between text-xs">
+                <span className="font-medium text-ink-2/75">
+                  Right near Taroon Wedding Hall ({CLINIC_CONFIG.maps.plusCode})
+                </span>
+                <a
+                  href={CLINIC_CONFIG.maps.placeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-ink underline decoration-gold underline-offset-4 hover:text-ink-2"
+                >
+                  <span>Open in Google Maps</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
 
           {/* Right Column: Live Booking Form OR Digital Appointment Pass */}
-          <div className="paper-grain rounded-3xl border-2 border-ink border-t-[6px] border-t-gold bg-cream p-6 text-ink shadow-hard-lg sm:p-8">
+          <div className="rounded-2xl border-2 border-ink/80 border-t-[6px] border-t-gold bg-cream p-6 text-ink shadow-hard-sm sm:p-8">
             {confirmed ? (
               /* Digital Appointment Pass */
               <div className="space-y-6">
@@ -626,15 +586,10 @@ export default function BookingSection() {
             ) : (
               /* Live Booking Form */
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/15 pb-4">
-                  <div>
-                    <p className="text-[11px] font-bold tracking-[0.2em] text-ink-2/65 uppercase">
-                      Online Appointment Request
-                    </p>
-                    <h3 className="mt-1 font-heading text-2xl font-extrabold tracking-tight text-ink">
-                      Request Your Evening Slot
-                    </h3>
-                  </div>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 pb-4">
+                  <h3 className="font-heading text-2xl font-extrabold tracking-tight text-ink">
+                    Request Your Evening Slot
+                  </h3>
                   <span className="rounded-full border border-ink/20 bg-gold-soft px-3 py-1 text-[11px] font-bold tracking-wider text-ink uppercase">
                     Instant Pass
                   </span>
@@ -719,9 +674,9 @@ export default function BookingSection() {
                   </div>
                 </div>
 
-                {/* Row 2: Treatment + Preferred Doctor */}
+                {/* Row 2: Treatment + Preferred Doctor (Full-Width Stacked so labels never truncate) */}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
+                  <div className="sm:col-span-2">
                     <label
                       htmlFor="booking-treatment"
                       className="mb-1.5 flex items-center gap-1.5 text-xs font-bold tracking-wider text-ink uppercase"
@@ -738,7 +693,7 @@ export default function BookingSection() {
                       required
                       value={treatment}
                       onChange={(e) => setTreatment(e.target.value)}
-                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-3.5 py-3 text-sm font-medium text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-gold/50"
+                      className="w-full rounded-xl border-2 border-ink/20 bg-white px-4 py-3 text-sm font-medium text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-gold/50"
                     >
                       <option value={DEFAULT_TREATMENT}>
                         {DEFAULT_TREATMENT}
@@ -756,7 +711,7 @@ export default function BookingSection() {
                     )}
                   </div>
 
-                  <div>
+                  <div className="sm:col-span-2">
                     <label
                       htmlFor="booking-doctor"
                       className="mb-1.5 flex items-center gap-1.5 text-xs font-bold tracking-wider text-ink uppercase"
@@ -769,7 +724,7 @@ export default function BookingSection() {
                       name="doctor"
                       value={doctor}
                       onChange={(e) => setDoctor(e.target.value)}
-                      className="w-full rounded-xl border-2 border-ink/25 bg-white px-3.5 py-3 text-sm font-medium text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-gold/50"
+                      className="w-full rounded-xl border-2 border-ink/20 bg-white px-4 py-3 text-sm font-medium text-ink focus:border-ink focus:outline-none focus:ring-2 focus:ring-gold/50"
                     >
                       <option value={DEFAULT_DOCTOR}>{DEFAULT_DOCTOR}</option>
                       {CLINIC_CONFIG.specialists.map((spec) => (
@@ -848,10 +803,10 @@ export default function BookingSection() {
                           role="radio"
                           aria-checked={active}
                           onClick={() => setTimeSlot(slot)}
-                          className={`numeric-tabular rounded-xl border-2 px-3 py-2.5 text-xs font-bold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm ${
+                          className={`numeric-tabular rounded-xl border px-3 py-2.5 text-xs font-bold transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm ${
                             active
-                              ? "border-ink bg-ink text-gold shadow-hard-gold-sm"
-                              : "border-ink/20 bg-white text-ink hover:border-ink hover:bg-sand/35"
+                              ? "border-ink bg-ink text-cream shadow-sm"
+                              : "border-ink/15 bg-white text-ink hover:border-gold hover:bg-sand/25"
                           }`}
                         >
                           {slot}
@@ -892,7 +847,7 @@ export default function BookingSection() {
                 <button
                   type="submit"
                   disabled={submitting || sundaySelected}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-ink px-6 py-4 font-heading text-xs font-bold tracking-[0.14em] text-cream uppercase shadow-hard-gold-sm transition-all duration-200 hover:bg-gold hover:text-ink disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:text-sm"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-gold px-6 py-4 font-heading text-xs font-bold tracking-[0.14em] text-ink uppercase shadow-hard-sm transition-all duration-200 hover:scale-[1.01] hover:bg-gold-bright disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink sm:text-sm"
                 >
                   {submitting ? (
                     <>
