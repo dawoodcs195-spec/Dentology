@@ -4,6 +4,7 @@ import {
   Playfair_Display,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import { BookingModalProvider } from "@/components/BookingModalContext";
 import SmoothScroll from "@/components/SmoothScroll";
 import { CLINIC_CONFIG } from "@/config/clinic";
 import "./globals.css";
@@ -51,6 +52,16 @@ export const metadata: Metadata = {
   creator: CLINIC_CONFIG.name,
   publisher: CLINIC_CONFIG.name,
   category: "Medical & Dental Clinic",
+  icons: {
+    icon: [
+      { url: "/icon.png?v=2", sizes: "64x64", type: "image/png" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+    ],
+    shortcut: "/favicon-32x32.png?v=2",
+    apple: [
+      { url: "/apple-icon.png?v=2", sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: "en_PK",
@@ -130,7 +141,11 @@ const dentistJsonLd = {
       closes: CLINIC_CONFIG.openingHoursSpec.closes,
     },
   ],
-  sameAs: [CLINIC_CONFIG.instagramUrl, CLINIC_CONFIG.whatsappUrl],
+  sameAs: [
+    CLINIC_CONFIG.instagramUrl,
+    CLINIC_CONFIG.tiktokUrl,
+    CLINIC_CONFIG.whatsappUrl,
+  ],
   employee: CLINIC_CONFIG.specialists.map((specialist) => ({
     "@type": "Person",
     name: specialist.fullName,
@@ -167,7 +182,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: JSON.stringify(dentistJsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <BookingModalProvider>{children}</BookingModalProvider>
+        </SmoothScroll>
       </body>
     </html>
   );

@@ -20,8 +20,10 @@
   Vertical-scroll-driven horizontal treatment showcase (`ServicesTrack.tsx`) synchronized with `Lenis` inertial scrolling (`SmoothScroll.tsx`), pinning on desktop (`md+`) to glide through 12 clinical procedures featuring custom 3D `.webp` illustrations and transparent PKR starting estimates, while gracefully falling back to touch-snap scrolling on mobile.
 - **Interactive Clinical Results Gallery**  
   An 8-case horizontal showcase (`BeforeAfterSection.tsx`) with native horizontal track scrolling, directional arrows, and live progress indicator — featuring pointer- and keyboard-accessible drag-to-compare Before/After sliders (`Cases 01–07`) alongside a single-frame clinical outcome card (`Case 08`).
-- **Instant Evening Booking Pass (`POST /api/book`)**  
-  Interactive evening slot selector (`Mon–Sat, 5:00 PM – 8:30 PM`, `BookingSection.tsx`) with specialist/treatment pre-selection, server-side validation, and private webhook forwarding (`app/api/book/route.ts`) that issues instant `DEN-XXXX` confirmation codes with one-tap pre-filled WhatsApp handoff.
+- **4-Page Interactive Booking Modal & Instant Pass (`DEN-XXXX`)**  
+  Global booking modal (`BookingModalContext.tsx` + `BookingModal.tsx`) with smart shortcut routing from specialist and treatment cards, Mon–Sat date generation (skipping Sundays), evening time slots (`5:00 PM – 8:30 PM`), instant `DEN-XXXX` confirmation codes, and direct pre-filled WhatsApp handoff — alongside validated `POST /api/book` webhook support (`app/api/book/route.ts`).
+- **Live Cached Google Reviews & Dedicated Location Section**  
+  Hourly-cached Google Places API route (`GET /api/reviews`) with curated fallback reviews powering an auto-sliding marquee (`GoogleReviewsSection.tsx`), paired with an interactive embedded Google Map (`LocationSection.tsx`), organic SVG wave section transitions (`OrganicWaveDivider.tsx`), and interactive 3D tooth mascots (`InteractiveMascot.tsx`).
 - **Config-Driven Architecture & Local SEO**  
   Single-source-of-truth clinic metadata, Assistant Professor faculty profiles, 12-item treatment catalog, 8 clinical cases, verified Google Maps coordinates/embeds, and static image imports centralized in `config/clinic.ts`, powering both UI components, `schema.org/Dentist` JSON-LD (`app/layout.tsx`), and the reception-desk QR review route (`/review`).
 
@@ -47,33 +49,45 @@
 dentology/
 ├── app/
 │   ├── api/book/route.ts          # Validated POST /api/book route forwarding to private webhook
+│   ├── api/reviews/route.ts       # Hourly-cached GET /api/reviews Google Places route with fallback
 │   ├── review/page.tsx            # Mobile-first reception desk QR Google review route (/review)
-│   ├── globals.css                # Palette tokens, .paper-grain SVG bump-map engine & utilities
-│   ├── layout.tsx                 # Fonts, Lenis SmoothScroll wrapper, SEO Metadata & JSON-LD
+│   ├── apple-icon.png & icon.png  # Trimmed rounded-square brand touch icon & favicon
+│   ├── globals.css                # Palette tokens, .paper-grain SVG bump-map engine & keyframes
+│   ├── layout.tsx                 # Fonts, Lenis SmoothScroll, BookingModalProvider, SEO & JSON-LD
 │   └── page.tsx                   # Main clinic landing page composition
 ├── components/
-│   ├── TopMarquee.tsx             # Fixed clinic hours, location & WhatsApp marquee banner
-│   ├── Navbar.tsx                 # Split left/right scroll-exit header & blurred obsidian drawer
-│   ├── HeroSection.tsx            # 42/58 S-curve gold-ribbon hero with GSAP masked reveal
-│   ├── ServicesTrack.tsx          # GSAP ScrollTrigger horizontal 12-treatment 3D card showcase
+│   ├── TopMarquee.tsx             # Fixed clickable free-checkup & clinic hours marquee banner
+│   ├── Navbar.tsx                 # Split left/right scroll-exit header & compact 2-column drawer
+│   ├── HeroSection.tsx            # 42/58 S-curve gold-ribbon hero with mobile overlapping sheet
+│   ├── ServicesTrack.tsx          # Desktop GSAP horizontal 12-treatment track & mobile 2-col grid
 │   ├── SpecialistsSection.tsx     # 3 Assistant Professor faculty cards with booking handoff
 │   ├── BeforeAfterSection.tsx     # 8-case horizontal gallery (Cases 01–07 sliders + Case 08)
+│   ├── LocationSection.tsx        # Dedicated Board Bazar address card & embedded Google Map
+│   ├── GoogleReviewsSection.tsx   # Auto-sliding Google Reviews marquee with organic wave borders
 │   ├── HowItWorksSection.tsx      # 3-step progressive-gold booking workflow cards
 │   ├── FaqSection.tsx             # Accessible 4-item patient FAQ accordion
-│   ├── BookingSection.tsx         # Suite preview, verified Board Bazar map & DEN-XXXX booking form
-│   ├── Footer.tsx                 # Seamless 3-column editorial footer with gold emblem & 3D mascot
+│   ├── ContactQuestionSection.tsx # Quick clinical inquiry form with direct WhatsApp handoff
+│   ├── BookingModal.tsx           # 4-page interactive booking popup & instant DEN-XXXX pass
+│   ├── BookingModalContext.tsx    # Global booking modal state & smart shortcut routing
+│   ├── InteractiveMascot.tsx      # 3D cursor tilt, gold halo & tap-wiggle wrapper for 3D mascots
+│   ├── MotionReveal.tsx           # Reusable GSAP masked display heading & line reveals
+│   ├── OrganicWaveDivider.tsx     # Seamless smooth organic SVG wave section boundaries
+│   ├── Footer.tsx                 # Editorial 3-column desktop & centered mobile footer
 │   ├── WhatsAppFab.tsx            # Compact floating bottom-right WhatsApp button
-│   └── SmoothScroll.tsx           # Lenis + GSAP ScrollTrigger synchronization provider
+│   └── SmoothScroll.tsx           # Lenis + GSAP ScrollTrigger synchronization & hero scroll helper
 ├── config/
 │   └── clinic.ts                  # Single source of truth for clinic info, faculty, cases & media
+├── lib/
+│   └── animations.ts              # Shared GSAP + ScrollTrigger helpers & reduced-motion utilities
 ├── public/
+│   ├── favicon-32x32.png          # 32x32 rounded-square browser tab favicon
 │   └── images/
 │       ├── treatments/            # 12 custom 3D .webp procedure illustrations
 │       ├── case-1..7-{before,after}.webp & case-8.webp  # 8 verified patient clinical cases
 │       ├── dr-sajid.webp, dr-ali.webp, dr-usama.webp    # Assistant Professor portraits
 │       ├── clinic-hero.jpeg, clinic 2.webp              # Clinic operatory & suite photography
-│       ├── dentology-logo.png                           # Brand wordmark & tooth logo
-│       └── footer-mascot.webp                           # Transparent 3D smiling tooth mascot
+│       ├── dentology-logo.png, dentology-icon.webp      # Brand wordmark & emblem source
+│       └── *-3d.webp, thinking-tooth.webp, footer-mascot.webp # Transparent 3D tooth mascots
 ├── .env.example                   # Safe environment variable template (no live secrets)
 ├── next.config.ts                 # Next.js configuration (Cache Components, unoptimized images)
 └── package.json

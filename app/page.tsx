@@ -1,9 +1,11 @@
 import BeforeAfterSection from "@/components/BeforeAfterSection";
-import BookingSection from "@/components/BookingSection";
+import ContactQuestionSection from "@/components/ContactQuestionSection";
 import FaqSection from "@/components/FaqSection";
 import Footer from "@/components/Footer";
+import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 import HeroSection from "@/components/HeroSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
+import LocationSection from "@/components/LocationSection";
 import Navbar from "@/components/Navbar";
 import ServicesTrack from "@/components/ServicesTrack";
 import SpecialistsSection from "@/components/SpecialistsSection";
@@ -20,9 +22,11 @@ export default function Home() {
         <ServicesTrack />
         <SpecialistsSection />
         <BeforeAfterSection />
+        <LocationSection />
+        <GoogleReviewsSection />
         <HowItWorksSection />
         <FaqSection />
-        <BookingSection />
+        <ContactQuestionSection />
       </main>
       <Footer />
       <WhatsAppFab />

@@ -71,6 +71,16 @@ export interface Treatment {
   imagePath: string;
 }
 
+export interface PatientReview {
+  id: string;
+  authorName: string;
+  initials: string;
+  treatmentLabel: string;
+  rating: number;
+  relativeTime: string;
+  text: string;
+}
+
 export interface ClinicConfig {
   name: string;
   shortName: string;
@@ -84,6 +94,7 @@ export interface ClinicConfig {
   maps: {
     shareUrl: string;
     placeUrl: string;
+    googleReviewsUrl?: string;
     embedUrl: string;
     plusCode: string;
     latitude: number;
@@ -109,14 +120,23 @@ export interface ClinicConfig {
   phone: string;
   phoneInternational: string;
   whatsappUrl: string;
+  email: string;
   instagram: string;
   instagramUrl: string;
-  facebookUrl: string;
+  tiktokUrl: string;
   timeSlots: readonly TimeSlot[];
   categories: readonly TreatmentCategory[];
   specialists: readonly Specialist[];
   beforeAfterCases: readonly BeforeAfterCase[];
   treatments: readonly Treatment[];
+  rating: number;
+  totalReviews: number | null;
+  fallbackReviews: readonly PatientReview[];
+  developerCredit: {
+    label: string;
+    name: string;
+    url: string;
+  };
 }
 
 export const CLINIC_CONFIG: ClinicConfig = {
@@ -165,12 +185,14 @@ export const CLINIC_CONFIG: ClinicConfig = {
     closes: "20:30",
     closedDay: "Sunday",
   },
-  phone: "0371-2362553",
-  phoneInternational: "+923712362553",
-  whatsappUrl: "https://wa.me/923712362553",
+  phone: "0320-9195945",
+  phoneInternational: "+923209195945",
+  whatsappUrl: "https://wa.me/923209195945",
+  // Demo Gmail — replace with clinic's dedicated Gmail before final launch
+  email: "dentology.peshawar@gmail.com",
   instagram: "@dentologydc",
   instagramUrl: "https://instagram.com/dentologydc",
-  facebookUrl: "https://facebook.com/dentologydc",
+  tiktokUrl: "https://www.tiktok.com/@dentologydc?lang=en",
   timeSlots: TIME_SLOTS,
   categories: TREATMENT_CATEGORIES,
   specialists: [
@@ -386,4 +408,67 @@ export const CLINIC_CONFIG: ClinicConfig = {
       imagePath: "/images/treatments/veneers.webp",
     },
   ],
+  rating: 5.0,
+  totalReviews: null,
+  fallbackReviews: [
+    {
+      id: "review-hamza-afridi",
+      authorName: "Hamza Afridi",
+      initials: "HA",
+      treatmentLabel: "Dental Implants",
+      rating: 5,
+      relativeTime: "2 weeks ago",
+      text: "Had my dental implant done by Dr. Sajid Hussain and the entire procedure was completely painless. He explained every step clearly and the sterilization standards are truly hospital-grade.",
+    },
+    {
+      id: "review-sanaullah-khan",
+      authorName: "Sanaullah Khan",
+      initials: "SK",
+      treatmentLabel: "Zirconium Crown",
+      rating: 5,
+      relativeTime: "1 month ago",
+      text: "Got my anterior zirconium crowns from Dr. Ali Hamad. The shade match looks completely natural—nobody can even tell they are crowns. Easily the most transparent dental clinic in Board Bazar.",
+    },
+    {
+      id: "review-ayesha-rehman",
+      authorName: "Ayesha Rehman",
+      initials: "AR",
+      treatmentLabel: "Root Canal Treatment",
+      rating: 5,
+      relativeTime: "1 month ago",
+      text: "I used to be nervous about root canals, but Dr. Sajid made my treatment completely calm and pain-free. Being able to book an evening slot after work made the whole visit effortless.",
+    },
+    {
+      id: "review-bilal-yousafzai",
+      authorName: "Bilal Yousafzai",
+      initials: "BY",
+      treatmentLabel: "Wisdom Tooth Surgery",
+      rating: 5,
+      relativeTime: "2 months ago",
+      text: "Dr. Usama Aurangzeb handled my impacted wisdom tooth removal smoothly with minimal swelling afterward. Courteous staff, spotless instruments, and clear fee guidance right from the start.",
+    },
+    {
+      id: "review-maham-khattak",
+      authorName: "Maham Khattak",
+      initials: "MK",
+      treatmentLabel: "Cosmetic & Restorative Care",
+      rating: 5,
+      relativeTime: "2 months ago",
+      text: "Visited for scaling, polishing, and tooth-colored fillings with Dr. Usama. Every doctor here is a university Assistant Professor and you immediately notice the difference in precision.",
+    },
+    {
+      id: "review-tariq-mahmood",
+      authorName: "Tariq Mahmood",
+      initials: "TM",
+      treatmentLabel: "Crown Rehabilitation",
+      rating: 5,
+      relativeTime: "3 months ago",
+      text: "Brought my father to Dr. Ali Hamad for zirconium crowns and restorative care. Clean clinic in Arbab Plaza, punctual 5:00 PM evening slots, and genuinely honest specialist advice.",
+    },
+  ],
+  developerCredit: {
+    label: "Crafted by",
+    name: "Muhammad Dawood",
+    url: "https://www.linkedin.com/in/muhammad-dawood-cs/",
+  },
 } as const;
