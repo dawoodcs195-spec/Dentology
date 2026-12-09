@@ -30,8 +30,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: `${CLINIC_CONFIG.name} | Dentist in Board Bazar, Peshawar`,
-    template: `%s | ${CLINIC_CONFIG.name}`,
+    default: "Dentology Clinic",
+    template: "%s | Dentology Clinic",
   },
   description: `${CLINIC_CONFIG.name} at Arbab Plaza, Board Bazar, Peshawar — academic-led specialist care for Dental Implants in Peshawar, oral surgery, cosmetic dentistry, veneers, crowns, and restorative treatments. ${CLINIC_CONFIG.hours}.`,
   keywords: [
