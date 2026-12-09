@@ -10,6 +10,41 @@
 
 ---
 
+## Visual Preview
+
+### Desktop Hero & Navigation
+
+![Dentology Editorial Hero — Desktop](docs/screenshots/hero-desktop.webp)
+
+### Core Desktop Experiences
+
+| Transparent Treatments Track (GSAP ScrollTrigger) | Interactive Clinical Results (Before / After Sliders) |
+| :---: | :---: |
+| ![Transparent Treatments & Starting Estimates](docs/screenshots/treatments-desktop.webp) | ![Real Clinical Results & Interactive Sliders](docs/screenshots/results-desktop.webp) |
+
+### 4-Page Interactive Booking Modal
+
+![Dentology 4-Page Interactive Booking Modal](docs/screenshots/booking-modal-desktop.webp)
+
+### Mobile-First Experience
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/mobile-hero.webp" alt="Dentology Mobile Hero Sheet" width="280" />
+      <br />
+      <sub><strong>Mobile Hero</strong> — Full-bleed clinic photo, circular menu trigger &amp; overlapping dark editorial sheet</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/mobile-booking.webp" alt="Dentology Mobile Booking Modal" width="280" />
+      <br />
+      <sub><strong>Mobile Booking Modal</strong> — Single-screen specialist picker with compact 4-step progress bar</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Key Engineering & Design Highlights
 
 - **Editorial Design System & Custom SVG Grain Engine**  
@@ -77,6 +112,8 @@ dentology/
 │   └── SmoothScroll.tsx           # Lenis + GSAP ScrollTrigger synchronization & hero scroll helper
 ├── config/
 │   └── clinic.ts                  # Single source of truth for clinic info, faculty, cases & media
+├── docs/
+│   └── screenshots/               # Optimized desktop & mobile .webp previews for README showcase
 ├── lib/
 │   └── animations.ts              # Shared GSAP + ScrollTrigger helpers & reduced-motion utilities
 ├── public/
