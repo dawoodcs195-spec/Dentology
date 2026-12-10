@@ -24,7 +24,7 @@ const FAQ_ITEMS = [
     id: "walk-ins",
     question: "Do I need an appointment or do you accept evening walk-ins?",
     answer:
-      "Evening walk-ins are always welcome Monday to Saturday from 5:00 PM to 8:30 PM. However, booking online guarantees your preferred 30-minute time slot and Assistant Professor without waiting-room delays.",
+      "Evening walk-ins are always welcome Monday to Saturday from 5:00 PM to 8:30 PM. You can request your preferred time and dentist online. Dentology will confirm availability on WhatsApp.",
   },
   {
     id: "pricing",

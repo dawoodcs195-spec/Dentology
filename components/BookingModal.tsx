@@ -448,14 +448,14 @@ export default function BookingModal({
           className="flex-1 overflow-y-auto px-3.5 py-3.5 sm:px-7 sm:py-6"
         >
           {confirmedPass ? (
-            /* Instant Pass Confirmed (DEN-XXXX) View */
+            /* Booking request ready (DEN-XXXX) view */
             <div className="mx-auto max-w-xl py-2 text-center">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-gold text-ink shadow-hard-sm">
                 <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
               </div>
 
               <p className="mt-4 text-[11px] font-bold tracking-[0.2em] text-ink/60 uppercase">
-                Instant Pass Confirmed
+                Your booking request is ready
               </p>
 
               <div className="mt-2 inline-flex items-center gap-2.5 rounded-2xl border-2 border-ink bg-ink px-5 py-2.5 text-cream shadow-hard-gold-sm">
@@ -483,8 +483,8 @@ export default function BookingModal({
               </div>
 
               <p className="mt-3 text-xs leading-relaxed text-ink/75 sm:text-sm">
-                Your evening consultation pass is ready. Tap below if WhatsApp
-                did not open automatically on your device.
+                Send your request on WhatsApp. Your appointment is confirmed
+                only after Dentology replies to confirm it.
               </p>
 
               <div className="mt-5 space-y-2 rounded-xl border border-ink/15 bg-[#F4EFE4] p-4 text-left text-xs sm:text-sm">
@@ -531,7 +531,7 @@ export default function BookingModal({
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-ink bg-gold px-6 py-3.5 text-xs font-bold tracking-wider text-ink uppercase shadow-hard-sm transition hover:-translate-y-0.5 hover:bg-gold-bright"
                 >
-                  <span>Send Again on WhatsApp</span>
+                  <span>Send request on WhatsApp</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
 
@@ -884,11 +884,11 @@ export default function BookingModal({
                     Your Contact Information
                   </h3>
                   <p className="mt-0.5 text-xs text-ink/70 sm:text-sm">
-                    We&apos;ll generate your instant{" "}
+                    We&apos;ll prepare your{" "}
                     <span className="numeric-tabular font-semibold text-ink">
                       DEN-XXXX
                     </span>{" "}
-                    WhatsApp consultation pass.
+                    consultation request to send on WhatsApp.
                   </p>
                 </div>
 
@@ -1014,7 +1014,7 @@ export default function BookingModal({
                   type="submit"
                   className="inline-flex cursor-pointer items-center gap-2 rounded-full border-2 border-ink bg-gold px-6 py-3 text-xs font-bold tracking-wider text-ink uppercase shadow-hard-sm transition hover:-translate-y-0.5 hover:bg-gold-bright focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
                 >
-                  <span>CONFIRM BOOKING</span>
+                  <span>OPEN WHATSAPP TO REQUEST</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
