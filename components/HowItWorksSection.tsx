@@ -25,7 +25,7 @@ const STEPS = [
   },
   {
     number: "02",
-    title: "Select Your Evening Slot",
+    title: "Choose a Preferred Evening Slot",
     description:
       "Pick any 30-minute slot between 5:00 PM and 8:00 PM (Mon–Sat).",
     bgClass: "bg-gold-soft",
@@ -35,9 +35,9 @@ const STEPS = [
   },
   {
     number: "03",
-    title: "Instant Booking ID & WhatsApp",
+    title: "Send Your Request on WhatsApp",
     description:
-      "Receive your DEN-XXXX confirmation code and one-tap WhatsApp pass.",
+      "Send your request with your DEN-XXXX reference. Dentology confirms your appointment on WhatsApp.",
     bgClass: "bg-sand",
     staggerClass: "md:translate-y-12",
     tiltClass: "-rotate-1",
