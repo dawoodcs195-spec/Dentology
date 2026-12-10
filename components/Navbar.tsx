@@ -239,7 +239,9 @@ export default function Navbar() {
                     alt={CLINIC_CONFIG.name}
                     width={132}
                     height={56}
-                    priority
+                    loading="eager"
+                    fetchPriority="high"
+                    quality={90}
                     onError={() => setLogoError(true)}
                     className="h-8 w-auto object-contain sm:h-9"
                   />

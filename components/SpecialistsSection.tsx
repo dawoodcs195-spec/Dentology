@@ -166,6 +166,9 @@ export default function SpecialistsSection() {
                         src={specialist.image}
                         alt={`${specialist.fullName} — ${CLINIC_CONFIG.name}`}
                         fill
+                        loading="lazy"
+                        decoding="async"
+                        quality={90}
                         sizes="(max-width: 1024px) 50vw, 33vw"
                         className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                       />

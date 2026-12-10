@@ -70,7 +70,9 @@ export default function ReviewPage() {
               alt={CLINIC_CONFIG.name}
               width={152}
               height={64}
-              priority
+              loading="eager"
+              fetchPriority="high"
+              quality={90}
               className="h-9 w-auto object-contain"
             />
           </Link>

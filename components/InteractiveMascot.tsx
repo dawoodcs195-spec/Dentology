@@ -168,7 +168,10 @@ export default function InteractiveMascot({
             sizes={sizes}
             width={width}
             height={height}
-            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            decoding="async"
+            quality={90}
             draggable={false}
             className={`object-contain transition-[filter] duration-500 ${shadowClasses} ${imageClassName}`}
           />

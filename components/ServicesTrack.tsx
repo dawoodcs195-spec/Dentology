@@ -260,6 +260,9 @@ export default function ServicesTrack() {
                         alt={`${treatment.name} 3D clinical illustration`}
                         width={88}
                         height={88}
+                        loading="lazy"
+                        decoding="async"
+                        quality={90}
                         onError={() =>
                           setFailedImages((prev) => ({
                             ...prev,
@@ -366,6 +369,9 @@ export default function ServicesTrack() {
                             alt={`${treatment.name} 3D clinical illustration`}
                             width={130}
                             height={130}
+                            loading="lazy"
+                            decoding="async"
+                            quality={90}
                             onError={() =>
                               setFailedImages((prev) => ({
                                 ...prev,

@@ -584,6 +584,9 @@ export default function BookingModal({
                           src={specialist.image}
                           alt={specialist.fullName}
                           fill
+                          loading="lazy"
+                          decoding="async"
+                          quality={90}
                           sizes="(min-width: 640px) 80px, 48px"
                           className="object-cover object-top"
                         />

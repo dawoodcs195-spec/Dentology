@@ -122,6 +122,9 @@ function CaseCard({ item, index }: CaseCardProps) {
             src={item.afterImage}
             alt={`${item.title} — After treatment at ${CLINIC_CONFIG.name}`}
             fill
+            loading="lazy"
+            decoding="async"
+            quality={90}
             draggable={false}
             sizes="(max-width: 640px) 74vw, (max-width: 1024px) 44vw, 390px"
             className="pointer-events-none object-cover object-center"
@@ -136,6 +139,9 @@ function CaseCard({ item, index }: CaseCardProps) {
               src={item.beforeImage}
               alt={`${item.title} — Before treatment at ${CLINIC_CONFIG.name}`}
               fill
+              loading="lazy"
+              decoding="async"
+              quality={90}
               draggable={false}
               sizes="(max-width: 640px) 74vw, (max-width: 1024px) 44vw, 390px"
               className="pointer-events-none object-cover object-center"
@@ -183,6 +189,9 @@ function CaseCard({ item, index }: CaseCardProps) {
               src={singleResultImage}
               alt={`${item.title} — Clinical result at ${CLINIC_CONFIG.name}`}
               fill
+              loading="lazy"
+              decoding="async"
+              quality={90}
               sizes="(max-width: 640px) 74vw, (max-width: 1024px) 44vw, 390px"
               className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
