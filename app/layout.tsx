@@ -169,13 +169,17 @@ const dentistJsonLd = {
   },
 };
 
+const introSkipScript = `try{var s=window.sessionStorage.getItem("dentology_intro_seen");if(window.location.pathname!=="/"||s==="true"||s==="1"||window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-intro-skip","true");}}catch(e){}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${playfairDisplay.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-ink text-cream font-sans selection:bg-gold selection:text-ink">
+        <script dangerouslySetInnerHTML={{ __html: introSkipScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

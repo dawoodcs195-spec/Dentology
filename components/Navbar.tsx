@@ -229,6 +229,7 @@ export default function Navbar() {
             >
               <Link
                 href="/"
+                data-navbar-logo
                 onClick={handleLogoClick}
                 aria-label="Dentology — Return to Hero"
                 className="group inline-flex -rotate-2 cursor-pointer items-center rounded-full border-2 border-ink bg-white px-3.5 py-1.5 shadow-hard-sm transition-transform duration-300 hover:-translate-y-0.5 hover:rotate-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:px-4"

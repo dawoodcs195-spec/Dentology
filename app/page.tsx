@@ -6,6 +6,7 @@ import GoogleReviewsSection from "@/components/GoogleReviewsSection";
 import HeroSection from "@/components/HeroSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import LocationSection from "@/components/LocationSection";
+import LogoIntroOverlay from "@/components/LogoIntroOverlay";
 import Navbar from "@/components/Navbar";
 import ServicesTrack from "@/components/ServicesTrack";
 import SpecialistsSection from "@/components/SpecialistsSection";
@@ -15,6 +16,7 @@ import WhatsAppFab from "@/components/WhatsAppFab";
 export default function Home() {
   return (
     <>
+      <LogoIntroOverlay />
       <TopMarquee />
       <Navbar />
       <main>
