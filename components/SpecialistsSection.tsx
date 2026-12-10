@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useBookingModal } from "@/components/BookingModalContext";
 import InteractiveMascot from "@/components/InteractiveMascot";
 import { MaskedHeading } from "@/components/MotionReveal";
 import OrganicWaveDivider from "@/components/OrganicWaveDivider";
+import ShimmerImage from "@/components/ShimmerImage";
 import { CLINIC_CONFIG } from "@/config/clinic";
 import {
   animateMediaSettle,
@@ -162,15 +162,16 @@ export default function SpecialistsSection() {
                       data-specialist-portrait
                       className="relative h-full w-full will-change-transform"
                     >
-                      <Image
+                      <ShimmerImage
                         src={specialist.image}
                         alt={`${specialist.fullName} — ${CLINIC_CONFIG.name}`}
+                        variant="light"
                         fill
                         loading="lazy"
                         decoding="async"
                         quality={90}
                         sizes="(max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className="object-cover object-top group-hover:scale-[1.03]"
                       />
                     </div>
                   </div>

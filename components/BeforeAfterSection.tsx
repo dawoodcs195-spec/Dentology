@@ -8,11 +8,11 @@ import {
   type KeyboardEvent,
   type PointerEvent,
 } from "react";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight, MoveHorizontal } from "lucide-react";
 import { useBookingModal } from "@/components/BookingModalContext";
 import InteractiveMascot from "@/components/InteractiveMascot";
 import { MaskedHeading } from "@/components/MotionReveal";
+import ShimmerImage from "@/components/ShimmerImage";
 import {
   CLINIC_CONFIG,
   type BeforeAfterCase,
@@ -118,9 +118,10 @@ function CaseCard({ item, index }: CaseCardProps) {
           className="relative h-52 w-full cursor-ew-resize select-none overflow-hidden rounded-xl border-2 border-ink bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:h-52 lg:aspect-[4/3.6] lg:h-auto lg:rounded-2xl"
         >
           {/* Underlying AFTER Image */}
-          <Image
+          <ShimmerImage
             src={item.afterImage}
             alt={`${item.title} — After treatment at ${CLINIC_CONFIG.name}`}
+            variant="dark"
             fill
             loading="lazy"
             decoding="async"
@@ -133,11 +134,12 @@ function CaseCard({ item, index }: CaseCardProps) {
           {/* Clipped BEFORE Overlay */}
           <div
             style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
-            className="pointer-events-none absolute inset-0"
+            className="pointer-events-none absolute inset-0 z-[2]"
           >
-            <Image
+            <ShimmerImage
               src={item.beforeImage}
               alt={`${item.title} — Before treatment at ${CLINIC_CONFIG.name}`}
+              variant="dark"
               fill
               loading="lazy"
               decoding="async"
@@ -185,15 +187,16 @@ function CaseCard({ item, index }: CaseCardProps) {
         /* Single Full-Frame Clinical Result Photo (Case 08) */
         <div className="relative h-52 w-full overflow-hidden rounded-xl border-2 border-ink bg-ink sm:h-52 lg:aspect-[4/3.6] lg:h-auto lg:rounded-2xl">
           {singleResultImage && (
-            <Image
+            <ShimmerImage
               src={singleResultImage}
               alt={`${item.title} — Clinical result at ${CLINIC_CONFIG.name}`}
+              variant="dark"
               fill
               loading="lazy"
               decoding="async"
               quality={90}
               sizes="(max-width: 640px) 74vw, (max-width: 1024px) 44vw, 390px"
-              className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              className="object-cover object-center group-hover:scale-[1.03]"
             />
           )}
 

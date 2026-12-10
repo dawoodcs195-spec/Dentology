@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { ArrowRight, Clock, GraduationCap, ShieldCheck } from "lucide-react";
 import { useBookingModal } from "@/components/BookingModalContext";
+import ShimmerImage from "@/components/ShimmerImage";
 import { CLINIC_CONFIG } from "@/config/clinic";
 import {
   gsap,
@@ -179,12 +179,12 @@ export default function HeroSection() {
           className="relative h-full w-full will-change-transform"
         >
           {!heroImageError ? (
-            <Image
+            <ShimmerImage
               src={CLINIC_CONFIG.images.hero}
               alt={`${CLINIC_CONFIG.name} treatment suite in Board Bazar, Peshawar`}
+              variant="light"
               fill
-              loading="eager"
-              fetchPriority="high"
+              priority
               quality={90}
               sizes="100vw"
               onError={() => setHeroImageError(true)}
@@ -322,12 +322,12 @@ export default function HeroSection() {
               className="relative h-full w-full overflow-hidden bg-gradient-to-br from-ink-2 via-ink to-[#2a2212] will-change-transform"
             >
               {!heroImageError ? (
-                <Image
+                <ShimmerImage
                   src={CLINIC_CONFIG.images.hero}
                   alt={`${CLINIC_CONFIG.name} treatment suite in Board Bazar, Peshawar`}
+                  variant="light"
                   fill
-                  loading="eager"
-                  fetchPriority="high"
+                  priority
                   quality={90}
                   sizes="58vw"
                   onError={() => setHeroImageError(true)}

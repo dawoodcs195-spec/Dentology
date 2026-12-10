@@ -36,10 +36,22 @@ export default function InteractiveMascot({
   const [hovered, setHovered] = useState(false);
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
   const [wiggling, setWiggling] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const reducedMotionRef = useRef(false);
   const wiggleTimerRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img || !img.complete || img.naturalWidth <= 0) return;
+
+    const loadedRaf = window.requestAnimationFrame(() => {
+      setIsLoaded(true);
+    });
+    return () => window.cancelAnimationFrame(loadedRaf);
+  }, [src]);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -142,7 +154,19 @@ export default function InteractiveMascot({
       onClick={handleTapWiggle}
       className={`group relative isolate inline-flex shrink-0 cursor-pointer appearance-none items-center justify-center rounded-3xl border-0 bg-transparent p-0 transition-transform duration-150 select-none active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/70 ${className}`}
     >
-      {/* Warm Brushed-Gold Studio Halo */}
+      {/* Soft Radial Aura Loading Shimmer (No Hard Rectangular Box) */}
+      <span
+        aria-hidden="true"
+        data-mascot-shimmer="true"
+        data-loaded={isLoaded ? "true" : "false"}
+        className={`pointer-events-none absolute inset-3 -z-10 rounded-full blur-xl transition-opacity duration-500 ease-out ${
+          variant === "dark"
+            ? "bg-gradient-to-br from-cream/10 via-gold/15 to-gold/10"
+            : "bg-gradient-to-br from-[#EAE2D3]/80 via-gold/15 to-[#F3EDE2]/75"
+        } ${isLoaded ? "opacity-0" : "opacity-100 motion-safe:animate-pulse"}`}
+      />
+
+      {/* Warm Brushed-Gold Studio Halo (Hover) */}
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute inset-4 -z-10 scale-90 rounded-full opacity-0 blur-2xl transition-all duration-500 group-hover:scale-110 group-hover:opacity-100 ${haloClasses}`}
@@ -163,6 +187,7 @@ export default function InteractiveMascot({
           className={`block ${wiggling ? "animate-mascot-wiggle" : ""}`}
         >
           <Image
+            ref={imgRef}
             src={src}
             alt={alt}
             sizes={sizes}
@@ -173,7 +198,11 @@ export default function InteractiveMascot({
             decoding="async"
             quality={90}
             draggable={false}
-            className={`object-contain transition-[filter] duration-500 ${shadowClasses} ${imageClassName}`}
+            onLoad={() => setIsLoaded(true)}
+            onError={() => setIsLoaded(true)}
+            className={`object-contain transition-[opacity,filter] duration-500 ease-out ${
+              isLoaded ? "opacity-100" : "opacity-0"
+            } ${shadowClasses} ${imageClassName}`}
           />
         </span>
       </span>

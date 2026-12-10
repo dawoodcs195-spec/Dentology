@@ -8,7 +8,6 @@ import {
   type FormEvent,
   type MouseEvent,
 } from "react";
-import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
@@ -22,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import type { BookingModalOptions } from "@/components/BookingModalContext";
+import ShimmerImage from "@/components/ShimmerImage";
 import { CLINIC_CONFIG, type TimeSlot } from "@/config/clinic";
 
 type ModalStep = 1 | 2 | 3 | 4;
@@ -580,9 +580,10 @@ export default function BookingModal({
                       }`}
                     >
                       <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-gold bg-ink shadow-sm sm:h-20 sm:w-20">
-                        <Image
+                        <ShimmerImage
                           src={specialist.image}
                           alt={specialist.fullName}
+                          variant="light"
                           fill
                           loading="lazy"
                           decoding="async"

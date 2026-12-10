@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import {
   Activity,
   ArrowRight,
@@ -21,6 +20,7 @@ import {
 } from "lucide-react";
 import { useBookingModal } from "@/components/BookingModalContext";
 import { MaskedHeading } from "@/components/MotionReveal";
+import ShimmerImage from "@/components/ShimmerImage";
 import {
   CLINIC_CONFIG,
   type TreatmentCategory,
@@ -255,9 +255,11 @@ export default function ServicesTrack() {
 
                   <div className="my-3 flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-gold/20 sm:h-24 sm:w-24">
                     {!imageFailed ? (
-                      <Image
+                      <ShimmerImage
                         src={treatment.imagePath}
                         alt={`${treatment.name} 3D clinical illustration`}
+                        variant="light"
+                        shimmerClassName="rounded-full"
                         width={88}
                         height={88}
                         loading="lazy"
@@ -269,7 +271,7 @@ export default function ServicesTrack() {
                             [treatment.slug]: true,
                           }))
                         }
-                        className="h-[68px] w-[68px] object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105 sm:h-[82px] sm:w-[82px]"
+                        className="h-[68px] w-[68px] object-contain drop-shadow-sm group-hover:scale-105 sm:h-[82px] sm:w-[82px]"
                       />
                     ) : (
                       <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink bg-ink text-gold">
@@ -364,9 +366,11 @@ export default function ServicesTrack() {
                       {/* 3D Treatment Illustration Centered Over Warm Gold Circle */}
                       <div className="mx-auto mt-4 mb-4 flex h-36 w-36 items-center justify-center rounded-full bg-gold/15">
                         {!imageFailed ? (
-                          <Image
+                          <ShimmerImage
                             src={treatment.imagePath}
                             alt={`${treatment.name} 3D clinical illustration`}
+                            variant="light"
+                            shimmerClassName="rounded-full"
                             width={130}
                             height={130}
                             loading="lazy"
@@ -378,7 +382,7 @@ export default function ServicesTrack() {
                                 [treatment.slug]: true,
                               }))
                             }
-                            className="h-[130px] w-[130px] object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-110"
+                            className="h-[130px] w-[130px] object-contain drop-shadow-md group-hover:scale-110"
                           />
                         ) : (
                           <span className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-ink bg-ink text-gold transition-transform duration-300 group-hover:scale-110">

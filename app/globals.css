@@ -218,6 +218,64 @@
   }
 }
 
+/* Brand-Matched Cream & Brushed-Gold Image Shimmer Placeholders */
+@keyframes dentology-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.dentology-shimmer-light {
+  background-color: #f3ede2;
+}
+
+.dentology-shimmer-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(212, 175, 55, 0.14) 45%,
+    rgba(255, 255, 255, 0.55) 50%,
+    rgba(212, 175, 55, 0.14) 55%,
+    transparent 80%
+  );
+  animation: dentology-shimmer 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.dentology-shimmer-dark {
+  background-color: rgba(247, 243, 235, 0.05);
+}
+
+.dentology-shimmer-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(212, 175, 55, 0.18) 50%,
+    transparent 80%
+  );
+  animation: dentology-shimmer 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dentology-shimmer-light::after,
+  .dentology-shimmer-dark::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 /* Touch Carousel Scrollbar Hide */
 .no-scrollbar {
   -ms-overflow-style: none;
